@@ -1,0 +1,24 @@
+if not exist build mkdir build
+gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 -Iinclude src/formatter.c src/main.c -o build/formatter.exe
+gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 -Iinclude src/formatter.c tests/test_formatter.c -o build/test_formatter.exe
+./build/test_formatter.exe
+PASS 01 empty
+PASS 02 whitespace only
+PASS 03 defaults and no final newline
+PASS 04 collapse spaces and tabs
+PASS 05 join source lines
+PASS 06 wrapping and punctuation
+PASS 07 paragraphs and collapsed blank lines
+PASS 08 exact width and no extra page
+PASS 09 page overflow
+PASS 10 blank line counts towards page
+PASS 11 long word rejected
+PASS 12 first word exceeds indented width
+PASS 13 zero page length
+PASS 14 indent equals width
+PASS 15 CR line endings
+PASS 16 invalid non-ASCII input
+PASS 17 dynamic word buffer
+PASS 18 width zero
+PASS 19 page length one
+Formatter: all tests passed.

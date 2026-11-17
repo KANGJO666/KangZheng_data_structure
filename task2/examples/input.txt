@@ -1,0 +1,5 @@
+I    like learning
+C programming. It is useful.
+
+
+We test   spaces, words and pages.

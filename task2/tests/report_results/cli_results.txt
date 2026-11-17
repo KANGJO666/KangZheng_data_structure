@@ -1,0 +1,76 @@
+.\build\formatter.exe examples\report\hello.txt
+    Hello world.
+
+
+ExitCode=0
+
+.\build\formatter.exe examples\report\hello.txt 12 3 2
+  Hello
+world.
+
+
+ExitCode=0
+
+.\build\formatter.exe examples\report\hello.txt 0 3 2
+
+Formatting failed: invalid options, stream or non-ASCII input. Discard partial output.
+ExitCode=1
+
+.\build\formatter.exe examples\report\spaces.txt 20 30 2
+  I like C very
+much.
+
+  We learn.
+
+
+ExitCode=0
+
+.\build\formatter.exe examples\report\pages.txt 5 2 0
+abcde
+fghij
+<PAGE BREAK>
+k
+
+
+ExitCode=0
+
+.\build\formatter.exe examples\report\blank_page.txt 5 2 0
+abcde
+
+<PAGE BREAK>
+x
+
+
+ExitCode=0
+
+.\build\formatter.exe examples\report\words.txt 12 30 2
+  one two
+three, four.
+
+  five six
+seven.
+
+
+ExitCode=0
+
+.\build\formatter.exe examples\report\long_word.txt 12 30 2
+
+Formatting failed: word exceeds available line width (including first-line indent). Discard partial output.
+ExitCode=1
+
+.\build\formatter.exe examples\report\empty.txt
+
+
+ExitCode=0
+
+.\build\formatter.exe examples\input.txt 20 4 2
+  I like learning C
+programming. It is
+useful.
+
+<PAGE BREAK>
+  We test spaces,
+words and pages.
+
+
+ExitCode=0
