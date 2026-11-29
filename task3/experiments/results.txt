@@ -1,0 +1,514 @@
+experiments on LAPTOP-MCOIASDT, 2026-11-29 19:42, N = 1000000 random int32, seed 2026
+
+## Q1 block size B (M=100000, k=4, quick + loser)
+### B=10
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 10 -k 4 -a quick -m loser
+N=1000000  M=100000  B=10  k=4  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 2   (theory ceil(log_k R) = 2)
+run phase I/O     : read 100000, write 100000   (theory 2*ceil(N/B) = 200000)
+merge phase I/O   : read 200000, write 200000   (theory passes*2*ceil(N/B) = 400000)
+total block I/O   : 600000   (theory 600000)
+comparisons       : internal sort 25741058, merge 3399981
+time              : 0.140 s
+result : PASS
+
+### B=100
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 100 -k 4 -a quick -m loser
+N=1000000  M=100000  B=100  k=4  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 2   (theory ceil(log_k R) = 2)
+run phase I/O     : read 10000, write 10000   (theory 2*ceil(N/B) = 20000)
+merge phase I/O   : read 20000, write 20000   (theory passes*2*ceil(N/B) = 40000)
+total block I/O   : 60000   (theory 60000)
+comparisons       : internal sort 25741058, merge 3399981
+time              : 0.147 s
+result : PASS
+
+### B=1000
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 4 -a quick -m loser
+N=1000000  M=100000  B=1000  k=4  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 2   (theory ceil(log_k R) = 2)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 2000, write 2000   (theory passes*2*ceil(N/B) = 4000)
+total block I/O   : 6000   (theory 6000)
+comparisons       : internal sort 25741058, merge 3399981
+time              : 0.133 s
+result : PASS
+
+### B=10000
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 10000 -k 4 -a quick -m loser
+N=1000000  M=100000  B=10000  k=4  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 2   (theory ceil(log_k R) = 2)
+run phase I/O     : read 100, write 100   (theory 2*ceil(N/B) = 200)
+merge phase I/O   : read 200, write 200   (theory passes*2*ceil(N/B) = 400)
+total block I/O   : 600   (theory 600)
+comparisons       : internal sort 25741058, merge 3399981
+time              : 0.093 s
+result : PASS
+
+### B=20000
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 20000 -k 4 -a quick -m loser
+N=1000000  M=100000  B=20000  k=4  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 2   (theory ceil(log_k R) = 2)
+run phase I/O     : read 50, write 50   (theory 2*ceil(N/B) = 100)
+merge phase I/O   : read 100, write 100   (theory passes*2*ceil(N/B) = 200)
+total block I/O   : 300   (theory 300)
+comparisons       : internal sort 25741058, merge 3399981
+time              : 0.085 s
+result : PASS
+
+## Q2 ways k (M=100000, B=1000, quick + loser)
+### k=2
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 2 -a quick -m loser
+N=1000000  M=100000  B=1000  k=2  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 4   (theory ceil(log_k R) = 4)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 4000, write 4000   (theory passes*2*ceil(N/B) = 8000)
+total block I/O   : 10000   (theory 10000)
+comparisons       : internal sort 25741058, merge 3599983
+time              : 0.187 s
+result : PASS
+
+### k=3
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 3 -a quick -m loser
+N=1000000  M=100000  B=1000  k=3  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 3   (theory ceil(log_k R) = 3)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 3000, write 3000   (theory passes*2*ceil(N/B) = 6000)
+total block I/O   : 8000   (theory 8000)
+comparisons       : internal sort 25741058, merge 3999986
+time              : 0.160 s
+result : PASS
+
+### k=4
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 4 -a quick -m loser
+N=1000000  M=100000  B=1000  k=4  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 2   (theory ceil(log_k R) = 2)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 2000, write 2000   (theory passes*2*ceil(N/B) = 4000)
+total block I/O   : 6000   (theory 6000)
+comparisons       : internal sort 25741058, merge 3399981
+time              : 0.128 s
+result : PASS
+
+### k=8
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 8 -a quick -m loser
+N=1000000  M=100000  B=1000  k=8  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 2   (theory ceil(log_k R) = 2)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 2000, write 2000   (theory passes*2*ceil(N/B) = 4000)
+total block I/O   : 6000   (theory 6000)
+comparisons       : internal sort 25741058, merge 3599983
+time              : 0.157 s
+result : PASS
+
+### k=16
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 16 -a quick -m loser
+N=1000000  M=100000  B=1000  k=16  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 25741058, merge 3399984
+time              : 0.113 s
+result : PASS
+
+### k=32
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 32 -a quick -m loser
+N=1000000  M=100000  B=1000  k=32  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 25741058, merge 3399984
+time              : 0.115 s
+result : PASS
+
+### k=99
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a quick -m loser
+N=1000000  M=100000  B=1000  k=99  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 25741058, merge 3399984
+time              : 0.117 s
+result : PASS
+
+## Q3 selection method (M=100000, B=1000)
+### k=4 scan
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 4 -a quick -m scan
+N=1000000  M=100000  B=1000  k=4  sort=quick  merge=scan
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 2   (theory ceil(log_k R) = 2)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 2000, write 2000   (theory passes*2*ceil(N/B) = 4000)
+total block I/O   : 6000   (theory 6000)
+comparisons       : internal sort 25741058, merge 4599968
+time              : 0.139 s
+result : PASS
+
+### k=4 heap
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 4 -a quick -m heap
+N=1000000  M=100000  B=1000  k=4  sort=quick  merge=heap
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 2   (theory ceil(log_k R) = 2)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 2000, write 2000   (theory passes*2*ceil(N/B) = 4000)
+total block I/O   : 6000   (theory 6000)
+comparisons       : internal sort 25741058, merge 4200431
+time              : 0.137 s
+result : PASS
+
+### k=4 loser
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 4 -a quick -m loser
+N=1000000  M=100000  B=1000  k=4  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 2   (theory ceil(log_k R) = 2)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 2000, write 2000   (theory passes*2*ceil(N/B) = 4000)
+total block I/O   : 6000   (theory 6000)
+comparisons       : internal sort 25741058, merge 3399981
+time              : 0.128 s
+result : PASS
+
+### k=16 scan
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 16 -a quick -m scan
+N=1000000  M=100000  B=1000  k=16  sort=quick  merge=scan
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 25741058, merge 8999927
+time              : 0.108 s
+result : PASS
+
+### k=16 heap
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 16 -a quick -m heap
+N=1000000  M=100000  B=1000  k=16  sort=quick  merge=heap
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 25741058, merge 4601685
+time              : 0.106 s
+result : PASS
+
+### k=16 loser
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 16 -a quick -m loser
+N=1000000  M=100000  B=1000  k=16  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 25741058, merge 3399984
+time              : 0.109 s
+result : PASS
+
+### k=99 scan
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a quick -m scan
+N=1000000  M=100000  B=1000  k=99  sort=quick  merge=scan
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 25741058, merge 8999927
+time              : 0.107 s
+result : PASS
+
+### k=99 heap
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a quick -m heap
+N=1000000  M=100000  B=1000  k=99  sort=quick  merge=heap
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 25741058, merge 4601685
+time              : 0.119 s
+result : PASS
+
+### k=99 loser
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a quick -m loser
+N=1000000  M=100000  B=1000  k=99  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 25741058, merge 3399984
+time              : 0.112 s
+result : PASS
+
+## Q4 memory M vs N (B=1000, k=max, quick + loser)
+### M=100000
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -a quick -m loser
+N=1000000  M=100000  B=1000  k=99  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 25741058, merge 3399984
+time              : 0.105 s
+result : PASS
+
+### M=250000
+> extsort sort build\exp.bin build\exp_out.bin -M 250000 -B 1000 -a quick -m loser
+N=1000000  M=250000  B=1000  k=249  sort=quick  merge=loser
+run capacity      : 250000 items per run
+initial runs      : 4   (theory ceil(N/capacity) = 4)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 27749957, merge 1999992
+time              : 0.099 s
+result : PASS
+
+### M=500000
+> extsort sort build\exp.bin build\exp_out.bin -M 500000 -B 1000 -a quick -m loser
+N=1000000  M=500000  B=1000  k=499  sort=quick  merge=loser
+run capacity      : 500000 items per run
+initial runs      : 2   (theory ceil(N/capacity) = 2)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 29520675, merge 999996
+time              : 0.097 s
+result : PASS
+
+### M=999999
+> extsort sort build\exp.bin build\exp_out.bin -M 999999 -B 1000 -a quick -m loser
+N=1000000  M=999999  B=1000  k=998  sort=quick  merge=loser
+run capacity      : 999999 items per run
+initial runs      : 2   (theory ceil(N/capacity) = 2)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1001, write 1001   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1001, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4003   (theory 4000)
+comparisons       : internal sort 31002132, merge 547668
+time              : 0.098 s
+result : PASS
+
+### M=1000000
+> extsort sort build\exp.bin build\exp_out.bin -M 1000000 -B 1000 -a quick -m loser
+N=1000000  M=1000000  B=1000  k=999  sort=quick  merge=loser
+run capacity      : 1000000 items per run
+initial runs      : 1   (theory ceil(N/capacity) = 1)
+merge passes      : 0   (theory ceil(log_k R) = 0)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 0, write 0   (theory passes*2*ceil(N/B) = 0)
+total block I/O   : 2000   (theory 2000)
+comparisons       : internal sort 31177821, merge 0
+time              : 0.075 s
+result : PASS
+
+### M=2000000
+> extsort sort build\exp.bin build\exp_out.bin -M 2000000 -B 1000 -a quick -m loser
+N=1000000  M=2000000  B=1000  k=1999  sort=quick  merge=loser
+run capacity      : 2000000 items per run
+initial runs      : 1   (theory ceil(N/capacity) = 1)
+merge passes      : 0   (theory ceil(log_k R) = 0)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 0, write 0   (theory passes*2*ceil(N/B) = 0)
+total block I/O   : 2000   (theory 2000)
+comparisons       : internal sort 31177821, merge 0
+time              : 0.080 s
+result : PASS
+
+## internal sort algorithms (M=100000, B=1000, k=99, merge=loser)
+### random quick
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a quick -m loser
+N=1000000  M=100000  B=1000  k=99  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 25741058, merge 3399984
+time              : 0.110 s
+result : PASS
+
+### random heap
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a heap -m loser
+N=1000000  M=100000  B=1000  k=99  sort=heap  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 30195937, merge 3399984
+time              : 0.131 s
+result : PASS
+
+### random merge
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a merge -m loser
+N=1000000  M=100000  B=1000  k=99  sort=merge  merge=loser
+run capacity      : 50000 items per run
+initial runs      : 20   (theory ceil(N/capacity) = 20)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 14364259, merge 4399962
+time              : 0.148 s
+result : PASS
+
+### asc quick
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a quick -m loser
+N=1000000  M=100000  B=1000  k=99  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 17000150, merge 1700000
+time              : 0.056 s
+result : PASS
+
+### asc heap
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a heap -m loser
+N=1000000  M=100000  B=1000  k=99  sort=heap  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 31125170, merge 1700000
+time              : 0.085 s
+result : PASS
+
+### asc merge
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a merge -m loser
+N=1000000  M=100000  B=1000  k=99  sort=merge  merge=loser
+run capacity      : 50000 items per run
+initial runs      : 20   (theory ceil(N/capacity) = 20)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 7650240, merge 2200000
+time              : 0.060 s
+result : PASS
+
+### desc quick
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a quick -m loser
+N=1000000  M=100000  B=1000  k=99  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 23452910, merge 2100000
+time              : 0.052 s
+result : PASS
+
+### desc heap
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a heap -m loser
+N=1000000  M=100000  B=1000  k=99  sort=heap  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 29266400, merge 2100000
+time              : 0.094 s
+result : PASS
+
+### desc merge
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a merge -m loser
+N=1000000  M=100000  B=1000  k=99  sort=merge  merge=loser
+run capacity      : 50000 items per run
+initial runs      : 20   (theory ceil(N/capacity) = 20)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 8039040, merge 2600000
+time              : 0.084 s
+result : PASS
+
+### dup quick
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a quick -m loser
+N=1000000  M=100000  B=1000  k=99  sort=quick  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 2318162459, merge 3294221
+time              : 0.498 s
+result : PASS
+
+### dup heap
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a heap -m loser
+N=1000000  M=100000  B=1000  k=99  sort=heap  merge=loser
+run capacity      : 100000 items per run
+initial runs      : 10   (theory ceil(N/capacity) = 10)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 28688756, merge 3294221
+time              : 0.085 s
+result : PASS
+
+### dup merge
+> extsort sort build\exp.bin build\exp_out.bin -M 100000 -B 1000 -k 99 -a merge -m loser
+N=1000000  M=100000  B=1000  k=99  sort=merge  merge=loser
+run capacity      : 50000 items per run
+initial runs      : 20   (theory ceil(N/capacity) = 20)
+merge passes      : 1   (theory ceil(log_k R) = 1)
+run phase I/O     : read 1000, write 1000   (theory 2*ceil(N/B) = 2000)
+merge phase I/O   : read 1000, write 1000   (theory passes*2*ceil(N/B) = 2000)
+total block I/O   : 4000   (theory 4000)
+comparisons       : internal sort 14062640, merge 4263077
+time              : 0.083 s
+result : PASS
+
