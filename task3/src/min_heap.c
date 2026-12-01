@@ -1,74 +1,54 @@
 #include "min_heap.h"
+#include "internal_sort.h"
 
-/* a 是否应该排在 b 前面：key 小的在前；key 相同时 source 小的在前，让结果每次都一样。 */
-static int item_less(const MinHeap *heap, HeapItem a, HeapItem b) {
-    if (heap->comparisons != NULL) ++*heap->comparisons;
+/* key 小的在前；key 一样就比 from，这样结果每次都一样。 */
+static int node_less(HeapNode a, HeapNode b) {
+    compare_count++;
     if (a.key != b.key) return a.key < b.key;
-    return a.source < b.source;
+    return a.from < b.from;
 }
 
-/* 上浮：新元素比父结点小，就和父结点交换，一直往上。父结点下标是 (i-1)/2。 */
-static void sift_up(MinHeap *heap, size_t i) {
-    HeapItem item = heap->items[i];
+static void sift_up(MinHeap *h, int i) {
+    HeapNode x = h->data[i];
     while (i > 0) {
-        size_t parent = (i - 1) / 2;
-        if (!item_less(heap, item, heap->items[parent])) break;
-        heap->items[i] = heap->items[parent];
+        int parent = (i - 1) / 2;
+        if (!node_less(x, h->data[parent])) break;
+        h->data[i] = h->data[parent];
         i = parent;
     }
-    heap->items[i] = item;
+    h->data[i] = x;
 }
 
-/* 下沉：和两个孩子里小的那个比，比它大就往下换。 */
-static void sift_down(MinHeap *heap, size_t i) {
-    HeapItem item = heap->items[i];
-    size_t child;
-    while ((child = 2 * i + 1) < heap->size) {
-        if (child + 1 < heap->size && item_less(heap, heap->items[child + 1], heap->items[child])) ++child;
-        if (!item_less(heap, heap->items[child], item)) break;
-        heap->items[i] = heap->items[child];
+static void sift_down(MinHeap *h, int i) {
+    HeapNode x = h->data[i];
+    int child = 2 * i + 1;
+    while (child < h->size) {
+        if (child + 1 < h->size && node_less(h->data[child + 1], h->data[child])) child++;
+        if (!node_less(h->data[child], x)) break;
+        h->data[i] = h->data[child];
         i = child;
+        child = 2 * i + 1;
     }
-    heap->items[i] = item;
+    h->data[i] = x;
 }
 
-void min_heap_init(MinHeap *heap, HeapItem *storage, size_t capacity, uint64_t *comparisons) {
-    heap->items = storage;
-    heap->size = 0;
-    heap->capacity = capacity;
-    heap->comparisons = comparisons;
+void heap_push(MinHeap *h, HeapNode x) {
+    h->data[h->size] = x;
+    sift_up(h, h->size);
+    h->size++;
 }
 
-size_t min_heap_size(const MinHeap *heap) {
-    return heap->size;
-}
-
-int min_heap_push(MinHeap *heap, HeapItem item) {
-    if (heap->size == heap->capacity) return -1;
-    heap->items[heap->size] = item;
-    sift_up(heap, heap->size);
-    ++heap->size;
-    return 0;
-}
-
-const HeapItem *min_heap_top(const MinHeap *heap) {
-    return heap->size > 0 ? &heap->items[0] : NULL;
-}
-
-int min_heap_pop(MinHeap *heap, HeapItem *out) {
-    if (heap->size == 0) return -1;
-    if (out != NULL) *out = heap->items[0];
-    --heap->size;
-    if (heap->size > 0) {
-        heap->items[0] = heap->items[heap->size];
-        sift_down(heap, 0);
+HeapNode heap_pop(MinHeap *h) {
+    HeapNode top = h->data[0];
+    h->size--;
+    if (h->size > 0) {
+        h->data[0] = h->data[h->size];
+        sift_down(h, 0);
     }
-    return 0;
+    return top;
 }
 
-int min_heap_replace_top(MinHeap *heap, HeapItem item) {
-    if (heap->size == 0) return -1;
-    heap->items[0] = item;
-    sift_down(heap, 0);
-    return 0;
+void heap_replace_top(MinHeap *h, HeapNode x) {
+    h->data[0] = x;
+    sift_down(h, 0);
 }

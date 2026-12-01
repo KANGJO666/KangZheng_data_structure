@@ -1,12 +1,8 @@
 #include "generator.h"
 #include <stdio.h>
-#include <string.h>
 
 #define GEN_BUFFER_COUNT 4096  /* 攒满 4096 个数（16 KB）再写一次文件 */
 #define GEN_DUP_KINDS 16       /* GEN_DUPLICATES 最多使用的不同取值个数 */
-
-static const char *const DISTRIBUTION_NAMES[] = {"random", "asc", "desc", "dup"};
-#define DISTRIBUTION_COUNT (sizeof DISTRIBUTION_NAMES / sizeof DISTRIBUTION_NAMES[0])
 
 GenOptions gen_defaults(void) {
     GenOptions options;
@@ -71,8 +67,7 @@ int gen_write_file(const char *path, const GenOptions *options) {
 
     if (path == NULL || options == NULL) return GEN_ARGUMENT;
     if (options->min_value > options->max_value) return GEN_ARGUMENT;
-    if (options->count > GEN_MAX_COUNT) return GEN_ARGUMENT;
-    if ((unsigned)options->distribution >= DISTRIBUTION_COUNT) return GEN_ARGUMENT;
+    if ((unsigned)options->distribution > GEN_DUPLICATES) return GEN_ARGUMENT;
 
     /* 必须用 "wb"：Windows 的文本模式会把字节 0x0A 改写成 0x0D 0x0A，二进制数据就坏了。 */
     file = fopen(path, "wb");
@@ -92,30 +87,4 @@ int gen_write_file(const char *path, const GenOptions *options) {
     if (fclose(file) != 0) status = GEN_IO;
     if (status != GEN_OK) remove(path);
     return status;
-}
-
-int gen_parse_distribution(const char *name, GenDistribution *out) {
-    size_t i;
-    if (name == NULL || out == NULL) return GEN_ARGUMENT;
-    for (i = 0; i < DISTRIBUTION_COUNT; ++i) {
-        if (strcmp(name, DISTRIBUTION_NAMES[i]) == 0) {
-            *out = (GenDistribution)i;
-            return GEN_OK;
-        }
-    }
-    return GEN_ARGUMENT;
-}
-
-const char *gen_distribution_name(GenDistribution distribution) {
-    if ((unsigned)distribution >= DISTRIBUTION_COUNT) return "unknown";
-    return DISTRIBUTION_NAMES[distribution];
-}
-
-const char *gen_error(int status) {
-    switch (status) {
-    case GEN_OK: return "success";
-    case GEN_ARGUMENT: return "invalid argument";
-    case GEN_IO: return "file I/O error";
-    default: return "unknown error";
-    }
 }
